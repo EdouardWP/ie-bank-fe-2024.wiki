@@ -33,8 +33,23 @@ This upgrade is being done to align the bank's digital infrastructure with curre
 ## Assumptions and Constrains
 
 ### Assumptions
+The success of the IE Bank Account Management System relies on certain assumptions that influence the overall development and deployment. These assumptions are crucial to the project's requirements and will require adjustment if any of them change. The key assumptions include:
+
+Availability of Hardware/Software Platform: It is assumed that the necessary cloud infrastructure, such as Azure, will be available to support the development, testing, and deployment environments (including the User Acceptance Testing (UAT) environment).
+Developments in Technology: The assumption is that there will be no major disruptions in the technology stack being used (Node.js, Python, Flask, SQLAlchemy, SQLite). Future technological updates should be compatible with the current system to avoid any delays or major code refactoring.
+
+Availability of Personnel: It is assumed that the required team members, such as developers, testers, and analysts, will be available throughout the development cycle, ensuring the timely completion of tasks.
+
+Availability of Azure Services: The necessary hardware (developer laptops, testing environments) and software (development tools, testing suites) will be available and maintained throughout the project timeline.
 
 ### Constraints
+Several external factors may limit the design and implementation of the system. These constraints must be considered during the development process:
+
+Schedule: The project must be completed within the designated timeline set by the IT director. The UAT environment must be deployed promptly so that business analysts can begin testing before the system is released to production.
+
+Budget: Development will need to remain within the pre-approved budget for licensing, cloud infrastructure, personnel costs, and tools.
+
+Preferred Software Programming Languages: The project will be developed primarily using Node.js for the frontend and Python (Flask framework) for the backend, with SQLAlchemy as the ORM. These languages and tools are mandated by the organization's technical policies and cannot be substituted.
 
 ## General System Description
 
