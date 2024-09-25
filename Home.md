@@ -47,35 +47,116 @@ Several external factors may limit the design and implementation of the system. 
 
 Schedule: The project must be completed within the designated timeline set by the IT director. The UAT environment must be deployed promptly so that business analysts can begin testing before the system is released to production.
 
-Budget: Development will need to remain within the pre-approved budget for licensing, cloud infrastructure, personnel costs, and tools.
+Budget: Development will need to remain within the pre-approved budget for licensing, cloud infrastructure, personnel costs, and tools. 
+
+
+
+**BUDGET NEEDS TO BE CALCULATED**
 
 Preferred Software Programming Languages: The project will be developed primarily using Node.js for the frontend and Python (Flask framework) for the backend, with SQLAlchemy as the ORM. These languages and tools are mandated by the organization's technical policies and cannot be substituted.
 
+Required Development Tools: One of the most important factors to this is having access to the Microsoft Azure services. 
+
 ## General System Description
 
-### System Context
+The IE Bank Account Management System interfaces with both the frontend (web application) and backend services, allowing users to perform CRUD (Create, Read, Update, Delete) operations on bank accounts through a RESTful API.
 
-### Infrastructure Architecture design
+The system components are:
+Frontend (Web Interface): Provides the user interface where users interact with the bank account management system. It communicates with the backend API to display account information and perform actions like creating new accounts or updating existing ones.
+Backend (API Service): Implements the business logic for managing bank accounts. The backend handles incoming requests from the frontend, interacts with the database, and returns appropriate responses.
+
+Database: Stores persistent data, including bank account details such as account number, holder’s name, country, and any other related attributes.
+
+Azure Application Insights: Integrated to monitor system performance, capture logs, and provide real-time diagnostics.
+
+The primary interfaces are:
+
+API Interface: The RESTful API connects the frontend with the backend service to perform account management operations.
+Database Interface: The backend service communicates with the SQLLite database using SQLAlchemy to read and write data.
+
+**### System Context**
+
+**### Infrastructure Architecture design**
 
 ### Environments design
+
+Development Environment: Where developers build and test new features and fixes. The development environment includes local machines with appropriate IDEs (like Visual Studio Code) and debugging tools.
+
+Testing Environment: This environment is used for running unit tests, functional tests, and integration tests to validate code changes before deployment. Includes automated test suites and continuous integration tools.
+
+User Acceptance Testing (UAT) Environment: This environment mimics the production environment and is used by business analysts and stakeholders to perform user acceptance testing. It ensures that the features meet the business requirements.
+
+Production Environment: The live system where the banking software is deployed and accessible to end users.
+
+Modes of operation:
+
+Normal Operation Mode: Where the system runs as expected, handling all user requests and processes efficiently.
+Debug Mode: Used during development and testing phases to log detailed information and help identify and resolve issues.
 
 ### Release strategy
 
 ## Functional requirements
 
+High-Level Functional Requirements:
+
+Account Creation
+Description: The system allows users to create a new bank account by submitting account details such as name, account number, and country.
+Inputs: Data manually entered by the user through the frontend form.
+Validation: Input fields such as account number must follow predefined formats (e.g., numeric, with specific length). The country field must be a valid country from a list of accepted countries.
+Processing: The system validates the inputs, creates a new entry in the database, and assigns a unique account ID.
+Outputs: Success message or error message if validation fails.
+
+Account Retrieval
+Description: The system retrieves account details for a specific account.
+Inputs: Account ID or account number entered manually or provided through the URL.
+Processing: The system fetches the account details from the database and returns them to the user.
+Outputs: Account details (ID, account number, name, country) are displayed on the frontend or returned as a JSON response through the API.
+
+Account Update
+Description: The system allows users to update the details of an existing account.
+Inputs: Modified account data entered by the user (name, country, etc.).
+Validation: Similar validation as for account creation (e.g., ensuring valid data types and formats).
+Processing: The system updates the existing account record in the database.
+Outputs: Confirmation message on successful update or an error message if validation fails.
+
+Account Deletion
+Description: The system allows users to delete an existing account by providing the account ID.
+Inputs: Account ID or account number provided through the API or frontend.
+Processing: The system checks if the account exists and deletes it from the database.
+Outputs: Success message or error message if the account ID is invalid.
+
 ## Non-functional requirements
 
 ### Security
 
+Data Encryption: All sensitive data, including account details and user credentials, will be encrypted both in transit (via HTTPS) and at rest (within the database). This ensures that no sensitive data can be accessed by unauthorized parties.
+
+Audit Logging: A logging mechanism will be implemented to record user actions such as account creation, update, or deletion. These logs will help detect and investigate potential security breaches.
+
 ### Availability and reliability
+
+Availability: The system must ensure a high level of availability, especially during peak business hours (9 AM - 6 PM). Routine maintenance should be scheduled during off-peak hours (midnight to early morning) to minimize disruptions. The goal is to achieve 99.9% uptime, meaning the system should only be down for approximately 8.76 hours per year.
+
+Reliability: The system is designed to process all requests correctly and completely without failure.
 
 ### Recoverability
 
+Backup and Restore: Regular backups of the database will be performed to ensure that in case of a failure, the system can restore data to a previous consistent state. These backups will be automated and stored in secure, geographically distributed cloud locations.
+
+Recovery Time Objective (RTO): The system aims to be back online and operational within 2 hours following a failure.
+
 ### Business Continuity
 
+Azure Liability: As all of our data will be stored in azure storage and other services, it is their responsibility to ensure a 99.99% uptime and ensure easy scalability.
+
+Periodic Testing: We will test periodically to ensure that in the event of an actual high traffic disaster, all procedures are up-to-date, and the system can handle them effectively.
+
 ### Cost management
+**CHECK AZURE PRICES**
 
 ### System maintenance and support
+
+
 
 ## Software modelling
 
