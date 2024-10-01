@@ -69,9 +69,27 @@ The primary interfaces are:
 API Interface: The RESTful API connects the frontend with the backend service to perform account management operations.
 Database Interface: The backend service communicates with the SQLLite database using SQLAlchemy to read and write data.
 
-**### System Context**
+### System Context
 
-**### Infrastructure Architecture design**
+The system consists of three major components: the frontend (web interface), the backend (API and business logic), and the database (data storage). 
+
+**The Frontend:** It is the user-facing component of the system and is a web-based application built using Node.js. It is responsible for providing the interface through which users interact with the system. Users can perform various actions such as creating, retrieving, updating, and deleting bank account information. It communicates with the backend using HTTP requests through RESTful API endpoints. The user actions in the frontend trigger API calls (such as GET, POST, PUT, DELETE) to the backend, which performs the necessary operations on the data.
+
+* Displaying account information in a user-friendly manner.
+* Providing forms for users to input account details, including new fields like the 'country'.
+* Submitting data entered by users to the backend API for processing.
+
+**The Backend:** Offers a set of RESTful API endpoints and also interfaces with the database using SQLAlchemy to read and write data that perform the following functions:
+
+* GET /accounts: Retrieve all bank account information.
+* POST /accounts: Create a new bank account by accepting user-provided data, including the new 'country' field.
+* GET /accounts/{account_id}: Retrieve specific account details using the account ID.
+* PUT /accounts/{account_id}: Update existing account information.
+* DELETE /accounts/{account_id}: Remove a specific account from the database.
+
+**Database:** It is implemented using SQLite, and it stores key information such as account ID, account number, account holder name, and the newly added 'country' field. The database ensures that the data is stored securely and is easily retrievable by the backend for processing. The database communicates with the backend through SQLAlchemy, an Object-Relational Mapping (ORM) tool. The backend performs CRUD operations (Create, Read, Update, Delete) on the data stored in the database via SQL queries generated through the ORM.
+
+### Infrastructure Architecture design
 
 ### Environments design
 
