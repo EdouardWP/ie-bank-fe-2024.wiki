@@ -309,7 +309,25 @@ Total Calculated Cost PER MONTH: $154.1USD
 
 ### System maintenance and support
 
+Automated Monitoring and Alerting
+Objective: The system must integrate with Azure Monitor and Azure Application Insights to automatically track performance metrics, errors, and system logs in real-time. Minimize downtime and manual monitoring by providing real-time alerts for issues such as system errors, resource exhaustion, or performance bottlenecks.
+Support: Alerts are sent to the support team via email or SMS to ensure quick responses to any production issues.
 
+Centralized Log Management
+Objective: All system logs, including security, application, and infrastructure logs, must be collected and managed in Azure Log Analytics for efficient troubleshooting. Provide a centralized, searchable log repository to simplify the process of identifying, diagnosing, and fixing issues in production.
+Support: Logs must be retained for at least 90 days, ensuring enough historical data is available for debugging and audits.
+
+Scheduled Maintenance Windows
+Objective: Minimize disruptions to users by scheduling maintenance during off-peak hours, ideally between 1 AM and 4 AM, and provide timely notifications.
+Support: Ensure clear communication with end users regarding system updates, planned downtime, or performance degradation during maintenance.
+
+Role-Based Access for Support and Maintenance Teams
+Objective: Reduce the risk of unauthorized changes or accidental misconfigurations in the production environment.
+Support: Permissions should be tightly controlled and audited regularly to maintain security during maintenance activities.
+
+Self-Healing Mechanisms
+Objective: Reduce the need for manual intervention by automatically resolving common issues (e.g., memory leaks, service crashes) and improving system resilience.
+Support: If the self-healing fails, the system should escalate the issue via alerting mechanisms to the support team for manual resolution.
 
 ## Software modelling
 
