@@ -334,9 +334,16 @@ Support: If the self-healing fails, the system should escalate the issue via ale
 
 ### Use Case and Sequential model
 
-<img src="https://github.com/user-attachments/assets/de516f21-b0df-48cd-9ec5-084324923818" alt="Diagram 1" width="400"/>
-<img src="https://github.com/user-attachments/assets/db19b2cf-ebc7-4a8a-98f3-a48aa26fcf3f" alt="Diagram 2" width="400"/>
-<img src="https://github.com/user-attachments/assets/70fa3f26-2970-4448-a1b2-ae5ac30661d1" alt="Diagram 3" width="400"/>
+<img src="https://github.com/user-attachments/assets/de516f21-b0df-48cd-9ec5-084324923818" alt="Diagram 1" width="400”/>
+<img src="https://github.com/user-attachments/assets/db19b2cf-ebc7-4a8a-98f3-a48aa26fcf3f" alt="Diagram 2" width="400”/>
+<img src="https://github.com/user-attachments/assets/70fa3f26-2970-4448-a1b2-ae5ac30661d1" alt="Diagram 3" width="400”/>
+
+
+This diagram depicts the steps required for creating an account, where the user provides an ID and password, selects their country, and optionally verifies the password, ensuring valid and complete account registration.
+
+This diagram shows how a logged-in user retrieves their account balance by querying the database, with the option to create an account if they don't have one, ensuring easy access to account details.
+
+This diagram outlines the process where a user logs in, selects source and destination accounts, verifies funds, confirms the transaction, and receives a confirmation notification, ensuring secure and validated fund transfers.
 
 
 ### Entity relationship diagram
