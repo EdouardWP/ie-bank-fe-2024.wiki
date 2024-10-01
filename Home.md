@@ -91,7 +91,8 @@ The system consists of three major components: the frontend (web interface), the
 
 ### Infrastructure Architecture design
 
-<img width="720" alt="Screenshot 2024-10-01 at 20 00 37" src="https://github.com/user-attachments/assets/1b592074-d7e1-4b21-9148-24a5ee9a9628”>
+<img width="516" alt="Screenshot 2024-10-01 at 21 26 31" src="https://github.com/user-attachments/assets/52fb5f6b-b5e9-4b79-ac82-325dbc3cbc86">
+
 
 _Figure 1: Architecture Design for Environments_
 
