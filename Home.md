@@ -150,14 +150,14 @@ Periodic Testing: We will test periodically to ensure that in the event of an ac
 
 All costs will come from Azure. These include:
 
-**Possibility- SQL Database: ** As we are a bank and operations need to be performed quickly and well, we could use azure's business critical database system which offers the highest resilience to failures using several isolated replicas. This would come at a cost of $865.328USD per month, assuming we are purchasing the yearly subscription at 10.2GB of storage. Since we are a small bank, we don’t need more storage than that. 
+Possibility- SQL Database: As we are a bank and operations need to be performed quickly and well, we could use azure's business critical database system which offers the highest resilience to failures using several isolated replicas. This would come at a cost of $865.328USD per month, assuming we are purchasing the yearly subscription at 10.2GB of storage. Since we are a small bank, we don’t need more storage than that. 
 
-**PostGreSQL Database: ** This is going to the main option, and has a cost of $152.132USD per month in Spain for the same 10GB of storage. This makes the most sense and we will most likely use this.
+PostGreSQL Database: This is going to the main option, and has a cost of $152.132USD per month in Spain for the same 10GB of storage. This makes the most sense and we will most likely use this.
 
-**Azure Application Insights:** This may be free, however if the number of API usage is above 1000, it is $0.01USD. Assuming we have 7,000 API calls (7000 members in the bank) per day, the cost is $0.07.
+Azure Application Insights: This may be free, however if the number of API usage is above 1000, it is $0.01USD. Assuming we have 7,000 API calls (7000 members in the bank) per day, the cost is $0.07.
 
-**Total Calculated Cost PER DAY:** $5.14USD
-**Total Calculated Cost PER MONTH:** $154.1USD
+Total Calculated Cost PER DAY: $5.14USD
+Total Calculated Cost PER MONTH: $154.1USD
 
 ### System maintenance and support
 
