@@ -56,6 +56,7 @@ Required Development Tools: One of the most important factors to this is having 
 The IE Bank Account Management System interfaces with both the frontend (web application) and backend services, allowing users to perform CRUD (Create, Read, Update, Delete) operations on bank accounts through a RESTful API.
 
 The system components are:
+
 Frontend (Web Interface): Provides the user interface where users interact with the bank account management system. It communicates with the backend API to display account information and perform actions like creating new accounts or updating existing ones.
 Backend (API Service): Implements the business logic for managing bank accounts. The backend handles incoming requests from the frontend, interacts with the database, and returns appropriate responses.
 
@@ -80,7 +81,7 @@ Testing Environment: This environment is used for running unit tests, functional
 
 User Acceptance Testing (UAT) Environment: This environment mimics the production environment and is used by business analysts and stakeholders to perform user acceptance testing. It ensures that the features meet the business requirements.
 
-Production Environment: The live system where the banking software is deployed and accessible to end users.
+Production Environment: The live system where the banking software is deployed and accessible to end users. Essentially, this is just a publicly accessbile UAT.
 
 Modes of operation:
 
@@ -146,8 +147,17 @@ Azure Liability: As all of our data will be stored in azure storage and other se
 Periodic Testing: We will test periodically to ensure that in the event of an actual high traffic disaster, all procedures are up-to-date, and the system can handle them effectively.
 
 ### Cost management
-**CHECK AZURE PRICES**
-**BUDGET NEEDS TO BE CALCULATED**
+
+All costs will come from Azure. These include:
+
+**Possibility- SQL Database: ** As we are a bank and operations need to be performed quickly and well, we could use azure's business critical database system which offers the highest resilience to failures using several isolated replicas. This would come at a cost of $865.328USD per month, assuming we are purchasing the yearly subscription at 10.2GB of storage. Since we are a small bank, we don’t need more storage than that. 
+
+**PostGreSQL Database: ** This is going to the main option, and has a cost of $152.132USD per month in Spain for the same 10GB of storage. This makes the most sense and we will most likely use this.
+
+**Azure Application Insights:** This may be free, however if the number of API usage is above 1000, it is $0.01USD. Assuming we have 7,000 API calls (7000 members in the bank) per day, the cost is $0.07.
+
+**Total Calculated Cost PER DAY:** $5.14USD
+**Total Calculated Cost PER MONTH:** $154.1USD
 
 ### System maintenance and support
 
