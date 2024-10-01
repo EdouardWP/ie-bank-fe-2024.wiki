@@ -91,10 +91,11 @@ The system consists of three major components: the frontend (web interface), the
 
 ### Infrastructure Architecture design
 
-![SystemArchitectureDevOps drawio](https://github.com/user-attachments/assets/448b8528-a8f1-4920-8dcd-138be6a2b475)
+<img width="720" alt="Screenshot 2024-10-01 at 20 00 37" src="https://github.com/user-attachments/assets/1b592074-d7e1-4b21-9148-24a5ee9a9628”>
 
+_Figure 1: Architecture Design for Environments_
 
-Both scenarios are relatively similar, with the production model having more safety implementations such as a backup for the storage, so no data can be completely lost as this would be catastrophical. 
+Both scenarios are relatively similar, with the UAT model having more safety implementations such as a backup for the storage, so no data can be completely lost as this would be catastrophical. 
 
 Frontend (Web App): Basic scaling, connected to the backend via VNet.
 
@@ -126,35 +127,122 @@ Debug Mode: Used during development and testing phases to log detailed informati
 
 ### Release strategy
 
+Branching Strategy: Developers work in feature branches created from the main branch in GitHub. Each new feature or bug fix is developed in isolation to minimize conflicts and streamline integration.
+
+Code Deployment: Once code is merged into the main branch, a pipeline in Azure DevOps deploys the code to the UAT environment. Here, the deployment process will:
+
+* Deploy the Frontend (Web App) and Backend (Web API) to Azure App Service within the UAT Azure Virtual Network.
+* Use a UAT instance of Azure PostgreSQL to simulate production data without backups or high availability.
+* Enable Application Insights for detailed performance and error tracking.
+
+Testing and Validation: Business analysts and stakeholders perform functional and integration tests to ensure the new features meet the business requirements. Feedback is collected, and if issues arise, they are fixed and redeployed to UAT.
+
+Approval for Production: Once the features pass all tests in UAT, the release is marked for deployment to the production environment.
+
 ## Functional requirements
 
-High-Level Functional Requirements:
+FR-001: User Registration
+Users can manually enter personal details to register a new account.
+Input Validation: Email format, password complexity.
+Output: Success message or validation error.
 
-Account Creation
-Description: The system allows users to create a new bank account by submitting account details such as name, account number, and country.
-Inputs: Data manually entered by the user through the frontend form.
-Validation: Input fields such as account number must follow predefined formats (e.g., numeric, with specific length). The country field must be a valid country from a list of accepted countries.
-Processing: The system validates the inputs, creates a new entry in the database, and assigns a unique account ID.
-Outputs: Success message or error message if validation fails.
+FR-002: User Login
+Users provide credentials to access their account.
+Processing: Checks against user data in the database.
+Output: Access granted or error message.
 
-Account Retrieval
-Description: The system retrieves account details for a specific account.
-Inputs: Account ID or account number entered manually or provided through the URL.
-Processing: The system fetches the account details from the database and returns them to the user.
-Outputs: Account details (ID, account number, name, country) are displayed on the frontend or returned as a JSON response through the API.
+FR-003: Create Bank Account
+Users can create new bank accounts by entering account details.
+Validation: Ensures valid data for name, account number, and country.
+Output: Confirmation of account creation.
 
-Account Update
-Description: The system allows users to update the details of an existing account.
-Inputs: Modified account data entered by the user (name, country, etc.).
-Validation: Similar validation as for account creation (e.g., ensuring valid data types and formats).
-Processing: The system updates the existing account record in the database.
-Outputs: Confirmation message on successful update or an error message if validation fails.
+FR-004: View Account Information
+Users can retrieve details of their accounts via manual input of account ID.
+Input: Account ID.
+Output: Account details displayed.
 
-Account Deletion
-Description: The system allows users to delete an existing account by providing the account ID.
-Inputs: Account ID or account number provided through the API or frontend.
-Processing: The system checks if the account exists and deletes it from the database.
-Outputs: Success message or error message if the account ID is invalid.
+FR-005: Update Bank Account Information
+Users can update their account details.
+Input: Modified data.
+Validation: Ensures the integrity of updates.
+Output: Confirmation message.
+
+FR-006: Delete Bank Account
+Users can delete an account by providing the account ID.
+Input: Account ID.
+Processing: Validation and account removal.
+Output: Deletion confirmation.
+
+FR-007: View Transaction History
+Users can view transaction histories for their accounts.
+Input: Account ID and date range.
+Output: List of transactions.
+
+FR-008: Make a Transaction
+Users can manually initiate a transaction by entering the amount and recipient details.
+Input: Transaction details.
+Validation: Sufficient balance, correct recipient information.
+Output: Transaction success or failure message.
+
+FR-009: Retrieve Transaction by ID
+Users can retrieve a specific transaction via transaction ID.
+Input: Transaction ID.
+Output: Transaction details displayed.
+
+FR-010: Generate Account Summary Report
+System generates a summary of the user's account activity.
+Output: A downloadable report in PDF or CSV format.
+
+FR-011: Apply Interest to Savings Account
+System calculates and applies interest on savings accounts.
+Input: Account balance and interest rate.
+Processing: Periodic interest calculation.
+Output: Updated account balance.
+
+FR-012: Notification System
+Users receive notifications for important account activities.
+Output: Email/SMS notifications for transactions or balance updates.
+
+FR-013: Two-Factor Authentication (2FA)
+Users must verify their identity with 2FA during login.
+Input: OTP (One-Time Password).
+Output: Access granted after successful verification.
+
+FR-014: Search for Account by Name
+Admin users can search for accounts by the account holder's name.
+Input: Name query.
+Output: List of matching accounts.
+
+FR-015: Admin Account Management
+Admins can view, update, or delete any user account.
+Input: Admin credentials and account ID.
+Output: Admin interface for account management.
+
+FR-016: API Access for External Services
+External systems can access account data via API.
+Input: API requests.
+Output: JSON response with requested data.
+
+FR-017: Export Transaction Data
+Users can export transaction data to CSV or Excel.
+Output: Downloadable file.
+
+FR-018: Account Lockout After Failed Login Attempts
+After a set number of failed login attempts, accounts are locked.
+Output: Lockout notification.
+
+FR-019: Session Timeout
+User sessions expire after a predefined period of inactivity.
+Output: Auto logout after timeout.
+
+FR-020: Transaction Rollback
+If a transaction fails due to network issues, the system rolls it back.
+Processing: Reverts account balances.
+Output: Rollback confirmation.
+
+<img width="452" alt="Screenshot 2024-10-01 at 20 24 33" src="https://github.com/user-attachments/assets/8246dead-3fda-4d8a-8d5f-e1d5e9924fff">
+
+_Figure 2: Requirements Traceability Matrix (RTM)_
 
 ## Non-functional requirements
 
@@ -164,11 +252,23 @@ Data Encryption: All sensitive data, including account details and user credenti
 
 Audit Logging: A logging mechanism will be implemented to record user actions such as account creation, update, or deletion. These logs will help detect and investigate potential security breaches.
 
+Multi-Factor Authentication (MFA): MFA must be enabled for all admin and user login processes.
+
+Role-Based Access Control (RBAC): System must implement RBAC to restrict user actions based on roles.
+
+Database Access Control: Only authorized services and admins should access the PostgreSQL database via the VNet.
+
 ### Availability and reliability
 
-Availability: The system must ensure a high level of availability, especially during peak business hours (9 AM - 6 PM). Routine maintenance should be scheduled during off-peak hours (midnight to early morning) to minimize disruptions. The goal is to achieve 99.9% uptime, meaning the system should only be down for approximately 8.76 hours per year.
+Availability: The system must ensure a high level of availability, especially during peak business hours (9 AM - 6 PM). Routine maintenance should be scheduled during off-peak hours to minimize disruptions. The goal is to achieve 99.9% uptime.
+
+Maintenance Window: Maintenance on production environment can only be performed between 1 AM and 4 AM to avoid peak usage hours.
 
 Reliability: The system is designed to process all requests correctly and completely without failure.
+
+Autoscaling Enabled: The system must automatically scale during peak times to handle traffic surges.
+
+Performance Monitoring: Continuous performance monitoring should be in place via Azure Application Insights.
 
 ### Recoverability
 
@@ -176,11 +276,23 @@ Backup and Restore: Regular backups of the database will be performed to ensure 
 
 Recovery Time Objective (RTO): The system aims to be back online and operational within 2 hours following a failure.
 
+Failover System: A failover system must be in place for immediate switch-over in case of server failure.
+
+Data Replication: Database replication must be enabled across regions for disaster recovery.
+
+Disaster Recovery Time: The system must be fully recoverable within 2 hours of a major failure.
+
 ### Business Continuity
+
+Critical Services Available During Outage: critical services such viewing account balance must be available even during partial outages.
 
 Azure Liability: As all of our data will be stored in azure storage and other services, it is their responsibility to ensure a 99.99% uptime and ensure easy scalability.
 
 Periodic Testing: We will test periodically to ensure that in the event of an actual high traffic disaster, all procedures are up-to-date, and the system can handle them effectively.
+
+Geographic Redundancy: Assuming we have customers in other continents, data and services should be replicated in multiple geographic regions for disaster recovery.
+
+Emergency Mode: In the event of a disaster, the system should enter an emergency mode with limited functionality to ensure core services remain operational.
 
 ### Cost management
 
