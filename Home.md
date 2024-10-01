@@ -91,6 +91,24 @@ The system consists of three major components: the frontend (web interface), the
 
 ### Infrastructure Architecture design
 
+![SystemArchitectureDevOps drawio](https://github.com/user-attachments/assets/448b8528-a8f1-4920-8dcd-138be6a2b475)
+
+
+Both scenarios are relatively similar, with the production model having more safety implementations such as a backup for the storage, so no data can be completely lost as this would be catastrophical. 
+
+Frontend (Web App): Basic scaling, connected to the backend via VNet.
+
+Azure Load Balancer: Distributes traffic across multiple frontend instances.
+
+Backend (Web API): Test instance with debugging enabled.
+
+Azure PostgreSQL Database: Lower performance tier without backups, suitable for testing.
+
+Monitoring (Application Insights): Enabled for detailed performance and error logging.
+
+Automatic Backups: Enabled for regular data backups and disaster recovery.
+
+
 ### Environments design
 
 Development Environment: Where developers build and test new features and fixes. The development environment includes local machines with appropriate IDEs (like Visual Studio Code) and debugging tools.
