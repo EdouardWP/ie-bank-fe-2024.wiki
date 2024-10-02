@@ -348,16 +348,52 @@ This diagram outlines the process where a user logs in, selects source and desti
 
 ### Entity relationship diagram
 
+<img src="https://github.com/user-attachments/assets/49e4f086-094e-4f34-a557-9a673822995c" alt="image" width=“500"/>
+
+_Figure 4 - Entity Relationship (ER) Diagram_
+
 ### Data flow diagram
+
+<img src="https://github.com/user-attachments/assets/386a6a2e-63e3-4f6c-a3fc-8d47efc2898e" alt="IMG_48E73ABDD868-1" width="500"/>
+
+_Figure 5 - Level 1 Data Flow Diagram (DFD)_
 
 ## Software Quality Assurance (SQA) requirements
 
 ### Test plan
 
-### Entity relationship diagram
+Major Testing Activities:
 
-### Data flow diagram
+Unit Testing: Each individual module (e.g., account creation, transaction processing, login) will be tested independently to validate that each function works correctly in isolation.
 
-## Software Quality Assurance (SQA) requirements
+Integration Testing: Tests will focus on how different modules (e.g., the interaction between the user interface, backend API, and the database) work together and share data.
 
-### Test plan
+System Testing: The entire system will be tested end-to-end to ensure that all components work as a unified application, with particular focus on business rules and processes (e.g., transactions, notifications).
+
+User Acceptance Testing (UAT): The system will be tested by end-users (business analysts) in a User Acceptance Testing environment that mimics the production system to ensure that the system meets real-world requirements.
+
+Tests to be Performed
+
+Unit Tests:
+
+Account Creation: Test valid and invalid account creation scenarios (e.g., valid name, invalid country code).
+
+User Login: Test login with valid credentials, invalid credentials, and blocked accounts.
+
+Balance Check: Test balance retrieval for valid, inactive, and blocked accounts.
+
+Integration & System Tests:
+
+Account Creation & Database: Ensure that after account creation, the data is properly stored in the database and can be retrieved accurately.
+
+Transaction Process: Test the process of making a transaction (transferring funds between accounts) to ensure data is updated both in the source and destination accounts.
+Expected Outcome: The transaction should update balances correctly in both accounts, and logs should be recorded in the database.
+
+Full Account Management: Simulate a user creating an account, logging in, checking their balance and making a transaction. 
+
+Error Handling: Simulate system failures (e.g., database disconnection) and observe error handling mechanisms.
+
+User Acceptance Tests (UAT):
+
+Test Case: Users will create accounts and perform transactions within the UAT environment.
+Expected Outcome: The system should meet all specified requirements, and users should be able to use the system as intended without any major issues.
