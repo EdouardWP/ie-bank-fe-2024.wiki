@@ -7,7 +7,7 @@ The key features of this software upgrade include:
 
 * **Home Page:** Introduction of a home page at the root URL, providing users with a welcoming and informative entry point to the application.
 
-* **Country Field Addition:** The ability to capture a country field when creating new bank accounts, which enhances data collection.
+* **Country Field Addition:** The ability to get a country field when creating new bank accounts, which enhances data collection.
 
 * **Comprehensive API Endpoints:** RESTful API capabilities to perform CRUD (Create, Read, Update, Delete) operations on bank account data.
 
@@ -174,7 +174,7 @@ Input: Account ID.
 Processing: Validation and account removal.
 Output: Deletion confirmation.
 
-FR-007: View Transaction History
+FR-007: View Transaction History (NOT NECESSARY ANYMORE)
 Users can view transaction histories for their accounts.
 Input: Account ID and date range.
 Output: List of transactions.
@@ -190,21 +190,21 @@ Users can retrieve a specific transaction via transaction ID.
 Input: Transaction ID.
 Output: Transaction details displayed.
 
-FR-010: Generate Account Summary Report
+FR-010: Generate Account Summary Report (NOT NECESSARY)
 System generates a summary of the user's account activity.
 Output: A downloadable report in PDF or CSV format.
 
-FR-011: Apply Interest to Savings Account
+FR-011: Apply Interest to Savings Account (NOT NECESSARY)
 System calculates and applies interest on savings accounts.
 Input: Account balance and interest rate.
 Processing: Periodic interest calculation.
 Output: Updated account balance.
 
-FR-012: Notification System
+FR-012: Notification System (NOT NECESSARY)
 Users receive notifications for important account activities.
 Output: Email/SMS notifications for transactions or balance updates.
 
-FR-013: Two-Factor Authentication (2FA)
+FR-013: Two-Factor Authentication (2FA) (NOT NECESSARY)
 Users must verify their identity with 2FA during login.
 Input: OTP (One-Time Password).
 Output: Access granted after successful verification.
@@ -228,7 +228,7 @@ FR-017: Export Transaction Data
 Users can export transaction data to CSV or Excel.
 Output: Downloadable file.
 
-FR-018: Account Lockout After Failed Login Attempts
+FR-018: Account Lockout After Failed Login Attempts (NOT NECESSARY)
 After a set number of failed login attempts, accounts are locked.
 Output: Lockout notification.
 
@@ -236,7 +236,7 @@ FR-019: Session Timeout
 User sessions expire after a predefined period of inactivity.
 Output: Auto logout after timeout.
 
-FR-020: Transaction Rollback
+FR-020: Transaction Rollback (NOT NECESSARY)
 If a transaction fails due to network issues, the system rolls it back.
 Processing: Reverts account balances.
 Output: Rollback confirmation.
@@ -252,8 +252,6 @@ _Figure 2: Requirements Traceability Matrix (RTM)_
 Data Encryption: All sensitive data, including account details and user credentials, will be encrypted both in transit (via HTTPS) and at rest (within the database). This ensures that no sensitive data can be accessed by unauthorized parties.
 
 Audit Logging: A logging mechanism will be implemented to record user actions such as account creation, update, or deletion. These logs will help detect and investigate potential security breaches.
-
-Multi-Factor Authentication (MFA): MFA must be enabled for all admin and user login processes.
 
 Role-Based Access Control (RBAC): System must implement RBAC to restrict user actions based on roles.
 
